@@ -1,0 +1,1 @@
+C:\Users\myous\AppData\Local\Android\Sdk\platform-tools\adb.exe shell am broadcast -n com.myjworld.myjutilities/.core.UtilityReceiver --es ACTION_TYPE PRAYER --es PRAYER_NAME Fajr
