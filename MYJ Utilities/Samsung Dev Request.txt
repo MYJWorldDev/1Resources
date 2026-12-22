@@ -1,0 +1,42 @@
+Hi Samsung Developer Support Team,
+
+Thank you for the quick response and for reviewing MYJ Utilities for the Now Bar / Live Notifications allowlist. Below is the requested end-to-end information for your internal review:
+1. Store link for application installation
+https://play.google.com/store/apps/details?id=com.myjworld.myjutilities
+
+2. Package name
+com.myjworld.myjutilities
+
+3. Demo video showing Now Bar full activity
+Attached (Demo.mp4). (Note: This demonstrates the full flow on a Samsung Galaxy S26+ running Android 16.0 with "Live notifications for all apps" enabled in Developer Options.)
+
+4. End-to-End scenario (UX flow)
+The user opens MYJ Utilities and navigates to the Timer utility.
+The user sets a duration and starts the timer.
+The app starts a foreground service (UtilityNotificationService) that posts a promoted ongoing Live Notification using Android 16's native Notification.ProgressStyle and EXTRA_REQUEST_PROMOTED_ONGOING.
+When the user leaves the app or locks the screen, the live countdown and progress remain continuously visible on the Now Bar / status bar chip so the user can monitor remaining time without reopening the app.
+Tapping the Now Bar card / Live Notification opens MainActivity to view or manage the active timer directly.
+When the timer finishes, is stopped, or is canceled by the user, the foreground service stops and the Now Bar card is automatically removed.
+
+5. Key information and UI elements displayed on the Now Bar
+Icon: Timer small icon (app icon in expanded view)
+Short critical text (collapsed chip / pill): Compact remaining time (HH:MM:SS, e.g., 00:00:15)
+Title: Timer Active
+Body text (expanded card): Time Remaining: HH:MM:SS (e.g., Time Remaining: 00:00:16)
+Progress indicator: Horizontal progress bar reflecting remaining progress
+(No promotional content, no ads, and no personal, political, or religious content.)
+
+6. Exact timing and context when the Now Bar should appear and disappear
+Appears: Immediately when the user explicitly starts an active ongoing utility session (such as a countdown timer) inside the app (UPDATE action triggering startForeground()).
+Stays visible: Continuously while the utility session is actively running and progressing, updating in place (setOnlyAlertOnce(true)).
+Disappears: Automatically as soon as the active timer/utility session completes or is stopped by the user (STOP action calling stopForeground(STOP_FOREGROUND_REMOVE) and stopSelf()).
+
+7. Scenarios or user actions that lead to the deletion of the Now Bar card
+The user stops, cancels, or resets the active timer inside MYJ Utilities.
+The timer finishes counting down to completion.
+The user force-stops the app or revokes notification / Live Notification permissions in system settings.
+
+Please let me know if you need any further details, additional recordings (such as the lock screen Now Bar view), or anything else to complete the review.
+
+Best regards,
+Muhammad Yousuf Jamil
